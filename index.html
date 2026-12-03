@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Take equal jumps on a numbered clock, mark reachable positions, and compare the cycle length with the greatest common divisor.">
+  <title>Modular Clock Walk</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab clock">
+  <div class="intro"><div><h1>Modular Clock Walk</h1><p>Take equal jumps on a numbered clock, mark reachable positions, and compare the cycle length with the greatest common divisor.</p></div><a href="https://github.com/netcodermike/modular-clock-walk">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Reachable clock positions</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="A numbered ring showing the visited positions of a modular walk"></svg>
+      <dl id="stats" class="stats"></dl>
+      <div id="results"></div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+      <div class="fields"><label>Clock positions<input id="size" type="number" min="2" max="24" step="1" value="12"></label><label>Start position<input id="start" type="number" min="0" max="11" step="1" value="0"></label></div><label>Jump size<input id="jump" type="number" min="-24" max="24" step="1" value="4"></label><div class="buttons"><button type="button" id="back">Back</button><button type="button" id="next">Take a jump</button><button type="button" id="all">Finish cycle</button></div>
+      <details><summary>How it works</summary><p>Each jump adds the same signed number and wraps into the range from zero to one less than the clock size. The difference between two reachable positions is a multiple of the greatest common divisor of the clock size and the jump. A cycle has clock size divided by that divisor steps.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
