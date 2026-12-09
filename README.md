@@ -10,6 +10,8 @@ Choose 2–24 positions, a valid starting position, and a signed jump. The clock
 
 ## Run locally
 
+Select **Show all cycles** to compare the active walk with the other residue classes. The cycle guides partition the clock and stay visible as you step forward or back.
+
 From the repository root, run `python -m http.server 8000` and open [localhost:8000](http://localhost:8000/). All inputs are processed in the browser.
 
 ## Verify
